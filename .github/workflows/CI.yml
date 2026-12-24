@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  # A newer commit of a pull request cancels the run of the older one.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+permissions:
+  actions: write   # julia-actions/cache deletes old caches it has created
+  contents: read
+jobs:
+  test:
+    name: Julia ${{ matrix.version }} - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, version: '1.12', check_bounds: 'yes'} # oldest supported version
+          - {os: ubuntu-latest, version: '1', check_bounds: 'auto'}   # latest release, with the test for allocations
+          - {os: macOS-latest, version: '1', check_bounds: 'yes'}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+        env:
+          JULIA_NUM_THREADS: 2
+        with:
+          coverage: false # some tests measure allocations
+          check_bounds: ${{ matrix.check_bounds }}

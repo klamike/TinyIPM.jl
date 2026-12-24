@@ -1,0 +1,10 @@
+# Environment for GPU code generation (examples/trim/generate.jl).
+[deps]
+GPUCompiler = "61eb1bfa-7361-4325-ad38-22787b887f55"
+LLVM = "929cbde3-209d-540e-8aea-75f648917ca0"
+NVPTX_LLVM_Backend_jll = "ef6e0fe3-e6ef-59c0-bde6-4989574699e0"
+SPIRV_LLVM_Backend_jll = "4376b9bf-cff8-51b6-bb48-39421dff0d0c"
+TinyIPM = "5d3c1f0a-7b1e-4a52-9c1e-2f7c3e8a9b10"
+
+[sources]
+TinyIPM = {path = "../.."}

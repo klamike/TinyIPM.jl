@@ -1,0 +1,24 @@
+name = "TinyIPM"
+uuid = "5d3c1f0a-7b1e-4a52-9c1e-2f7c3e8a9b10"
+version = "0.1.0"
+
+[weakdeps]
+GPUCompiler = "61eb1bfa-7361-4325-ad38-22787b887f55"
+LLVM = "929cbde3-209d-540e-8aea-75f648917ca0"
+
+[extensions]
+TinyIPMCodegenExt = ["GPUCompiler", "LLVM"]
+
+[compat]
+GPUCompiler = "2.29"
+LLVM = "10"
+julia = "1.12"
+
+[extras]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["LinearAlgebra", "Random", "StaticArrays", "Test"]

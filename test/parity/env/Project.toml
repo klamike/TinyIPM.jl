@@ -1,0 +1,13 @@
+[deps]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+MadNLP = "2621e9c9-9eb4-46b1-8089-e8c72242dfb6"
+NLPModels = "a4795742-8479-5a88-8948-cc11e1c8c1a6"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+TinyIPM = "5d3c1f0a-7b1e-4a52-9c1e-2f7c3e8a9b10"
+
+[compat]
+MadNLP = "=0.12.1"
+
+[sources]
+TinyIPM = {path = "../../.."}
